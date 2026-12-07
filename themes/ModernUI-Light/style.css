@@ -1124,7 +1124,10 @@ div#lcont {
   line-height: 1.55;
   background: transparent;
 }
-div#lcont div.mono {
+/* ruTorrent 5.3.x appends log entries as <span class="std">/<span class="mono">,
+   so style the classes rather than div children and stack them as lines. */
+div#lcont .mono {
+  display: block;
   color: var(--mui-text-soft);
   font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
   font-size: 10px;
@@ -1132,7 +1135,8 @@ div#lcont div.mono {
   background: transparent;
   white-space: pre-wrap;
 }
-div#lcont div.std {
+div#lcont .std {
+  display: block;
   min-height: 24px;
   padding: 3px 8px;
   color: var(--mui-text-soft);
@@ -1142,7 +1146,7 @@ div#lcont div.std {
   border-bottom: 1px solid rgba(148, 163, 184, 0.06);
   border-radius: 5px;
 }
-div#lcont div.std:nth-child(2n+1) {
+div#lcont .std:nth-child(2n+1) {
   background: rgba(148, 163, 184, 0.035);
 }
 
@@ -1404,6 +1408,26 @@ textarea[disabled] {
   opacity: 0.45;
   background-color: var(--mui-surface) !important;
   border-color: var(--mui-border) !important;
+}
+
+/* ruTorrent 5.3.28 disables settings the daemon accepts but ignores
+   (dht_port, use_udp_trackers, timeout_safe_sync). Keep the value the daemon
+   reports readable and hint why it cannot be edited. */
+input[type="text"][data-ignored-by-rtorrent],
+input[type="number"][data-ignored-by-rtorrent],
+input[type="password"][data-ignored-by-rtorrent],
+select[data-ignored-by-rtorrent],
+textarea[data-ignored-by-rtorrent] {
+  opacity: 1;
+  color: var(--mui-text-muted);
+  background-color: var(--mui-surface-3) !important;
+  border-color: var(--mui-border) !important;
+  cursor: not-allowed;
+}
+input[type="checkbox"][data-ignored-by-rtorrent],
+input[type="radio"][data-ignored-by-rtorrent] {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 textarea {
   min-height: 7rem;

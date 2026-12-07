@@ -52,5 +52,5 @@ ModernUI is an independent community theme and is not affiliated with the ruTorr
 
 ## ModernUI changes
 
-- **ModernUI / ModernUI Light** — theme design, CSS, JavaScript and documentation.
+- **ModernUI / ModernUI Light / Clean-ModernUI** — theme design, CSS, JavaScript and documentation.
 - **License:** GNU General Public License v3.0 or later (see [`LICENSE`](LICENSE)).

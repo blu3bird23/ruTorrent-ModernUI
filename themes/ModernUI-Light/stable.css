@@ -141,6 +141,7 @@
 
 .stable tbody td div {
   overflow: hidden;
+  text-overflow: ellipsis;
   margin: 0.15rem 0.25rem;
   padding: 0.2rem 0.35rem;
   border-radius: 4px;
@@ -151,6 +152,17 @@
   align-items: center;
   gap: 0.4rem;
   padding-left: 0.45rem;
+}
+
+/* ruTorrent 5.3.28 renders the trailing torrent-name label (e.g. `[TV]`) as
+   <code>. Keep it in the UI font so it reads as a tag, not as source code. */
+.stable tbody td code {
+  padding: 0 4px;
+  font-family: inherit;
+  font-size: 10.5px;
+  color: var(--mui-text-muted);
+  background: var(--mui-surface-3);
+  border-radius: 4px;
 }
 
 /* Hover only where a real pointer exists */
